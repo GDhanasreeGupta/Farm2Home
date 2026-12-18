@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - FarmToHome{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-wrapper">
+    <div style="text-align: center; margin-bottom: 28px;">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">🔑</div>
+      <h2 style="font-size: 1.75rem; font-weight: 800; color: var(--text-main);">Welcome Back</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">Sign in to your FarmToHome dashboard</p>
+    </div>
+
+    <!-- Quick Demo Accounts Helper for Evaluators & Hackathon Judges -->
+    <div style="background: #f0fdf4; border: 1px dashed #86efac; border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 24px;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.04em;">
+        ⚡ Instant Hackathon Demo Login:
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCredentials('ramesh@farmer.com', 'password123')">
+          🧑‍🌾 Farmer Demo (Ramesh)
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCredentials('customer@demo.com', 'password123')">
+          🛒 Customer Demo (Ananya)
+        </button>
+      </div>
+    </div>
+
+    <form action="{{ url_for('login') }}" method="POST">
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control" placeholder="name@domain.com" required>
+      </div>
+
+      <div class="form-group">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <label for="password" class="form-label" style="margin-bottom: 0;">Password</label>
+        </div>
+        <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 12px;">
+        Sign In to Portal &rarr;
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 0.9rem; color: var(--text-muted);">
+      Don't have an account yet? <a href="{{ url_for('register') }}" style="color: var(--primary); font-weight: 700;">Register as Farmer or Customer</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{
+  "name": "FarmToHome",
+  "description": "Direct farmer-to-customer agricultural marketplace connecting farmers with consumers for fresh produce at fair prices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

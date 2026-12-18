@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}FarmToHome - From Farm Directly To Your Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-tag">
+        <span>🌾 100% Direct Farmer Marketplace</span>
+      </div>
+      <h1 class="hero-title">
+        From Farm Directly <span>To Your Home</span>
+      </h1>
+      <p class="hero-subtitle">
+        Buy fresh agricultural products directly from farmers at fair and transparent prices. No intermediaries, better earnings for farmers, and fresher food for your family.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="{{ url_for('products') }}" class="btn btn-primary btn-lg">
+          <span>🥦 Explore Products</span>
+        </a>
+        <a href="{{ url_for('register') }}" class="btn btn-secondary btn-lg">
+          <span>🚜 Sell Your Produce</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h3>0%</h3>
+          <p>Middlemen Commission</p>
+        </div>
+        <div class="stat-item">
+          <h3>100%</h3>
+          <p>Direct to Farmers</p>
+        </div>
+        <div class="stat-item">
+          <h3>24 hrs</h3>
+          <p>Fresh Harvest Dispatch</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <div class="hero-card-preview">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=80" alt="Fresh Harvest Vegetables" class="hero-img">
+        <div class="hero-card-badge">
+          <div>
+            <h4 style="font-weight: 700; color: var(--text-main);">Morning Harvest Basket</h4>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Nashik & Kolar Direct Cooperative</p>
+          </div>
+          <span style="font-weight: 800; color: var(--primary); font-size: 1.1rem;">Fresh Today</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Core Pillars / Value Propositions -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Why Choose FarmToHome</p>
+      <h2 class="section-title">Bridging Farmers & Kitchens</h2>
+      <p class="section-subtitle">Empowering India's farmers while bringing untouched farm freshness straight to urban doorsteps.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3 class="feature-title">Direct Farmer Connection</h3>
+        <p class="feature-desc">Know exactly who grew your food and support rural farming communities directly without distributor markups.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚖️</div>
+        <h3 class="feature-title">Fair & Transparent Pricing</h3>
+        <p class="feature-desc">Farmers set their own honest prices and receive full market value, while customers save 20-30% on retail prices.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <h3 class="feature-title">Peak Farm Freshness</h3>
+        <p class="feature-desc">Harvested right after order confirmation. No cold-storage deterioration or chemical preservation agents.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3 class="feature-title">Fast & Easy Delivery</h3>
+        <p class="feature-desc">Transparent live milestone tracking from the moment the harvest is packed until it reaches your kitchen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Transparent Process</p>
+      <h2 class="section-title">How FarmToHome Works</h2>
+      <p class="section-subtitle">A simple 5-step transparent pipeline eliminating intermediate distribution layers.</p>
+    </div>
+
+    <div class="steps-track">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4 class="step-title">Farmer Lists Produce</h4>
+        <p class="step-desc">Farmers list daily harvest with quantity, photos, quality grades, and fair price per kg.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4 class="step-title">Customer Discovers</h4>
+        <p class="step-desc">Consumers browse fresh vegetables, compare locations, and select seasonal harvests.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4 class="step-title">Customer Places Order</h4>
+        <p class="step-desc">Add items to basket, choose delivery location, and confirm order with instant notification.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4 class="step-title">Farmer Prepares Order</h4>
+        <p class="step-desc">Farmer receives immediate alert, freshly harvests, grades, and safely packs produce.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <h4 class="step-title">Delivery to Customer</h4>
+        <p class="step-desc">Direct dispatch to customer doorstep with real-time order tracking status updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Fresh Products -->
+<section style="padding: 64px 0;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <p class="section-tag">Direct Harvests</p>
+        <h2 class="section-title" style="margin-bottom: 0;">Featured Farm Produce</h2>
+      </div>
+      <a href="{{ url_for('products') }}" class="btn btn-secondary">
+        <span>View Full Marketplace &rarr;</span>
+      </a>
+    </div>
+
+    <div class="product-grid">
+      {% for product in products %}
+        <div class="product-card">
+          <div class="product-image-box">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" loading="lazy">
+            <span class="badge-quality">{{ product.quality }}</span>
+            <span class="badge-category">{{ product.category }}</span>
+          </div>
+          <div class="product-content">
+            <h3 class="product-title">{{ product.name }}</h3>
+            <div class="product-farmer">
+              <span>🧑‍🌾 {{ product.farmer_name }} &bull; 📍 {{ product.location }}</span>
+            </div>
+            <div class="product-stock">
+              <span>Available: <strong class="stock-pill">{{ product.quantity }} kg</strong></span>
+              <span>Fresh Batch</span>
+            </div>
+            <div class="product-footer">
+              <div>
+                <span class="price-tag">₹{{ "%.0f"|format(product.price) }}</span>
+                <span class="price-unit">/ kg</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <a href="{{ url_for('product_details', product_id=product.id) }}" class="btn btn-outline btn-sm">Details</a>
+                <form action="{{ url_for('add_to_cart') }}" method="POST" style="display: inline;">
+                  <input type="hidden" name="product_id" value="{{ product.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Farmers Spotlight -->
+<section style="background: #ffffff; padding: 64px 0; border-top: 1px solid var(--border-color);" id="farmers">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Meet Our Growers</p>
+      <h2 class="section-title">Verified Regional Farmers</h2>
+      <p class="section-subtitle">Real rural producers who dedicate their craft to healthy, sustainable agriculture.</p>
+    </div>
+
+    <div class="features-grid">
+      {% for farmer in farmers %}
+        <div class="feature-card" style="text-align: center;">
+          <div style="width: 72px; height: 72px; border-radius: 50%; background: #ecfdf5; color: var(--primary); font-size: 2.2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; border: 2px solid #86efac;">
+            🧑‍🌾
+          </div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 4px;">{{ farmer.name }}</h3>
+          <p style="color: var(--primary); font-size: 0.88rem; font-weight: 600; margin-bottom: 8px;">📍 {{ farmer.location }}</p>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px;">
+            Cultivating {{ farmer.product_count }} active seasonal crops with sustainable compost and soil-enriching methods.
+          </p>
+          <a href="{{ url_for('products', location=farmer.location) }}" class="btn btn-secondary btn-sm btn-block">View Harvests</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action Banner -->
+<section style="background: var(--primary-gradient); padding: 56px 0; color: #ffffff; text-align: center;">
+  <div class="container">
+    <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 14px;">Are You a Local Farmer?</h2>
+    <p style="font-size: 1.1rem; opacity: 0.95; max-width: 600px; margin: 0 auto 28px;">
+      List your fresh vegetables, set fair prices, and sell directly to thousands of households in your region today.
+    </p>
+    <a href="{{ url_for('register') }}" class="btn btn-secondary btn-lg" style="color: var(--primary); font-weight: 700;">
+      Register as a Farmer Now &rarr;
+    </a>
+  </div>
+</section>
+{% endblock %}

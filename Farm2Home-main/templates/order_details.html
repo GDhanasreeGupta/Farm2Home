@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Order #ORD-{{ order.id }} Tracking - FarmToHome{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 32px; padding-bottom: 64px;">
+  <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <a href="{{ url_for('orders') }}" style="color: var(--primary); font-weight: 600; font-size: 0.88rem;">&larr; Back to Orders</a>
+      <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-main); margin-top: 6px;">
+        Order #ORD-{{ order.id }}
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Placed on {{ order.created_at }} &bull; Live Farmer Fulfillment Status</p>
+    </div>
+
+    <div>
+      <span class="user-badge" style="font-size: 0.95rem; padding: 8px 16px;">
+        Current Stage: <strong style="color: var(--primary); margin-left: 4px;">{{ order.status }}</strong>
+      </span>
+    </div>
+  </div>
+
+  <!-- Attractive Order Tracking Timeline -->
+  <div class="tracking-card">
+    <div style="text-align: center; margin-bottom: 12px;">
+      <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Live Order Journey</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">From farm harvest sorting to your doorstep</p>
+    </div>
+
+    <div class="timeline">
+      <!-- Dynamic progress line connecting the steps -->
+      <div class="timeline-progress" style="width: {{ (status_index / (statuses|length - 1)) * 90 }}%;"></div>
+
+      {% for s in statuses %}
+        {% set step_idx = loop.index0 %}
+        <div class="timeline-step {% if step_idx < status_index %}completed{% elif step_idx == status_index %}active{% endif %}">
+          <div class="timeline-node">
+            {% if step_idx < status_index %}
+              ✓
+            {% elif step_idx == status_index %}
+              ●
+            {% else %}
+              ○
+            {% endif %}
+          </div>
+          <div class="timeline-label">
+            {{ s }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 1.4rem;">🌱</span>
+        <span style="font-size: 0.88rem; color: #166534; font-weight: 600;">
+          {% if order.status == 'Order Placed' %}
+            Your harvest order has been received by the regional farmer cooperative and is awaiting harvest confirmation.
+          {% elif order.status == 'Confirmed' %}
+            Farmer has accepted your order and scheduled the morning harvest!
+          {% elif order.status == 'Preparing' %}
+            Produce is freshly picked from the farm, hand-sorted for quality, and packed into breathable crates.
+          {% elif order.status == 'Out for Delivery' %}
+            Produce is on its way directly from the farm route to your doorstep!
+          {% elif order.status == 'Delivered' %}
+            Order delivered! Enjoy your fresh, farm-picked vegetables directly from rural growers.
+          {% endif %}
+        </span>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="window.location.reload()">
+        ↻ Refresh Status
+      </button>
+    </div>
+  </div>
+
+  <!-- Order Items and Customer Info Grid -->
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px;">
+    <!-- Items Table -->
+    <div class="table-card" style="margin-bottom: 0;">
+      <div class="table-card-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Harvest Items in this Order</h3>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">{{ items|length }} Produce Items</span>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Produce</th>
+            <th>Farmer & Region</th>
+            <th>Quantity</th>
+            <th>Price/kg</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td>
+                <strong style="color: var(--text-main);">{{ item.product_name }}</strong>
+              </td>
+              <td>
+                <div style="font-weight: 600; font-size: 0.88rem;">🧑‍🌾 {{ item.farmer_name }}</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">📍 {{ item.farmer_location }} &bull; 📞 {{ item.farmer_phone }}</div>
+              </td>
+              <td><strong>{{ item.quantity }} kg</strong></td>
+              <td>₹{{ "%.0f"|format(item.price_per_kg) }}</td>
+              <td><strong style="color: var(--primary);">₹{{ "%.0f"|format(item.total_price) }}</strong></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Customer & Delivery Summary Card -->
+    <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); height: fit-content;">
+      <h3 style="font-size: 1.1rem; font-weight: 750; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 16px;">
+        Delivery Details
+      </h3>
+
+      <div style="margin-bottom: 16px;">
+        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Delivery Address:</div>
+        <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-main); margin-top: 4px;">
+          📍 {{ order.delivery_address }}
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Customer Contact Phone:</div>
+        <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-main); margin-top: 4px;">
+          📞 {{ order.customer_phone }}
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--border-color); padding-top: 16px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-weight: 700; font-size: 1rem;">Total Paid:</span>
+          <span style="font-size: 1.6rem; font-weight: 800; color: var(--primary);">
+            ₹{{ "%.0f"|format(order.total_amount) }}
+          </span>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
+          Direct Farmer Settlement &bull; Zero Intermediary Fees
+        </div>
+      </div>
+
+      <a href="{{ url_for('products') }}" class="btn btn-primary btn-block">
+        Browse More Fresh Harvests
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

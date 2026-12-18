@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - FarmToHome{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 32px; padding-bottom: 64px;">
+  <div style="margin-bottom: 24px;">
+    <span class="hero-tag" style="margin-bottom: 6px;">🧺 Farm Fresh Basket</span>
+    <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-main);">
+      {% if checkout_mode %}Confirm & Place Order{% else %}Your Produce Cart{% endif %}
+    </h1>
+  </div>
+
+  {% if cart_items %}
+    <div class="cart-layout">
+      <!-- Left Column: Basket Items Table -->
+      <div>
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3 style="font-size: 1.1rem; font-weight: 700;">Selected Produce ({{ cart_items|length }} items)</h3>
+            <a href="{{ url_for('products') }}" style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">+ Add More Produce</a>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price / kg</th>
+                <th>Quantity (kg)</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart_items %}
+                <tr>
+                  <td>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      {% if item.image_url %}
+                        <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width: 46px; height: 46px; border-radius: var(--radius-sm); object-fit: cover;">
+                      {% endif %}
+                      <div>
+                        <div style="font-weight: 700; color: var(--text-main);">{{ item.name }}</div>
+                        <div style="font-size: 0.78rem; color: var(--text-muted);">{{ item.category }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><strong>₹{{ "%.0f"|format(item.price) }}</strong></td>
+                  <td>
+                    <div class="qty-control">
+                      <form action="{{ url_for('update_cart') }}" method="POST" style="margin: 0; display: inline;">
+                        <input type="hidden" name="product_id" value="{{ item.product_id }}">
+                        <input type="hidden" name="action" value="decrease">
+                        <button type="submit" class="qty-btn">-</button>
+                      </form>
+                      <span class="qty-val">{{ item.quantity }} kg</span>
+                      <form action="{{ url_for('update_cart') }}" method="POST" style="margin: 0; display: inline;">
+                        <input type="hidden" name="product_id" value="{{ item.product_id }}">
+                        <input type="hidden" name="action" value="increase">
+                        <button type="submit" class="qty-btn">+</button>
+                      </form>
+                    </div>
+                  </td>
+                  <td><strong style="color: var(--primary); font-size: 1.05rem;">₹{{ "%.0f"|format(item.total) }}</strong></td>
+                  <td>
+                    <form action="{{ url_for('update_cart') }}" method="POST" style="margin: 0;">
+                      <input type="hidden" name="product_id" value="{{ item.product_id }}">
+                      <input type="hidden" name="action" value="remove">
+                      <button type="submit" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: #fecaca; padding: 4px 8px;">
+                        &times; Remove
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Direct Farmer Guarantee Note -->
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; margin-top: 20px;">
+          <div style="font-size: 1.8rem;">🌱</div>
+          <div style="font-size: 0.88rem; color: #166534;">
+            <strong>100% Goes Direct to Farmers:</strong> Your payment directly reaches the farmers who harvested these crops today, ensuring maximum support for rural farming families.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Order Summary & Checkout -->
+      <div>
+        <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); position: sticky; top: 96px;">
+          <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+            Order Summary
+          </h3>
+
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem;">
+            <span style="color: var(--text-muted);">Produce Subtotal</span>
+            <strong>₹{{ "%.0f"|format(subtotal) }}</strong>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 0.95rem;">
+            <span style="color: var(--text-muted);">Fresh Delivery Fee</span>
+            {% if delivery_charge == 0 %}
+              <strong style="color: var(--primary);">FREE (Above ₹150)</strong>
+            {% else %}
+              <strong>₹{{ "%.0f"|format(delivery_charge) }}</strong>
+            {% endif %}
+          </div>
+
+          <div style="border-top: 2px dashed var(--border-color); padding-top: 14px; margin-top: 8px; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;">
+            <span style="font-size: 1.1rem; font-weight: 700;">Grand Total</span>
+            <span style="font-size: 1.6rem; font-weight: 800; color: var(--primary);">₹{{ "%.0f"|format(total) }}</span>
+          </div>
+
+          <!-- Checkout Form -->
+          <form action="{{ url_for('checkout') }}" method="POST">
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">
+              Delivery & Contact Details:
+            </h4>
+
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.82rem;">Customer Name *</label>
+              <input type="text" name="name" class="form-control" value="{{ current_user.name if current_user else '' }}" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.82rem;">Phone Number *</label>
+              <input type="tel" name="phone" class="form-control" value="{{ current_user.phone if current_user else '+91 99887 76655' }}" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.82rem;">Delivery Address *</label>
+              <textarea name="address" class="form-control" rows="2" placeholder="House/Flat No, Street, Landmark, City..." required>{{ current_user.location if current_user else 'Indiranagar, Bengaluru, Karnataka' }}</textarea>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 16px; font-size: 0.8rem; color: var(--text-muted);">
+              💵 Payment: Cash on Delivery / Direct UPI on Arrival (Hackathon Prototype)
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              🚀 Place Order Now
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <!-- Empty Cart Screen -->
+    <div style="text-align: center; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 64px 20px; box-shadow: var(--shadow-sm); max-width: 580px; margin: 0 auto;">
+      <div style="font-size: 3.5rem; margin-bottom: 16px;">🧺</div>
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">Your Produce Basket is Empty</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px;">
+        Explore fresh vegetables harvested directly by our local farmers and add them to your cart.
+      </p>
+      <a href="{{ url_for('products') }}" class="btn btn-primary btn-lg">
+        Explore Fresh Products &rarr;
+      </a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

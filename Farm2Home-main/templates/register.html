@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Register - FarmToHome{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-wrapper">
+    <div style="text-align: center; margin-bottom: 28px;">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">🌱</div>
+      <h2 style="font-size: 1.75rem; font-weight: 800; color: var(--text-main);">Create Your Account</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">Join FarmToHome as a Farmer or Customer</p>
+    </div>
+
+    <form action="{{ url_for('register') }}" method="POST">
+      <!-- Role Selection -->
+      <div class="form-group">
+        <label class="form-label">I want to join as a:</label>
+        <div class="role-selector">
+          <div class="role-card selected" data-role="Customer">
+            <div style="font-size: 1.5rem; margin-bottom: 4px;">🛒</div>
+            <div style="font-weight: 700; font-size: 0.95rem;">Customer</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Buy fresh produce</div>
+          </div>
+
+          <div class="role-card" data-role="Farmer">
+            <div style="font-size: 1.5rem; margin-bottom: 4px;">🧑‍🌾</div>
+            <div style="font-weight: 700; font-size: 0.95rem;">Farmer</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Sell harvests directly</div>
+          </div>
+        </div>
+        <input type="radio" name="role" value="Customer" checked style="display:none;">
+        <input type="radio" name="role" value="Farmer" style="display:none;">
+      </div>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Ramesh Kumar or Ananya Sharma" required>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control" placeholder="name@domain.com" required>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" name="password" class="form-control" placeholder="Minimum 6 characters" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98765 43210" required>
+      </div>
+
+      <!-- Location -->
+      <div class="form-group">
+        <label for="location" class="form-label">Location / City & State</label>
+        <input type="text" id="location" name="location" class="form-control" placeholder="e.g. Nashik, Maharashtra or Bengaluru, Karnataka" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 12px;">
+        Complete Registration &rarr;
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 0.9rem; color: var(--text-muted);">
+      Already have an account? <a href="{{ url_for('login') }}" style="color: var(--primary); font-weight: 700;">Sign in here</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

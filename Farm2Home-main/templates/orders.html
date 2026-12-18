@@ -1,0 +1,162 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}My Orders - FarmToHome{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 32px; padding-bottom: 64px;">
+
+  <div style="margin-bottom: 28px;">
+    <span class="hero-tag" style="margin-bottom: 6px;">
+      📋 Order History
+    </span>
+
+    <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-main);">
+      My Farm Orders
+    </h1>
+
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      Track harvest packaging and delivery timeline for all your direct orders.
+    </p>
+  </div>
+
+
+  {% if orders %}
+
+    <div class="table-card">
+
+      <div style="overflow-x: auto;">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Placed On</th>
+              <th>Destination Address</th>
+              <th>Total Amount</th>
+              <th>Current Status</th>
+              <th>Timeline</th>
+            </tr>
+          </thead>
+
+
+          <tbody>
+
+            <!-- IMPORTANT:
+                 Loop through orders, not order.items
+            -->
+
+            {% for o in orders %}
+
+              <tr>
+
+                <!-- Order ID -->
+                <td>
+                  <strong>
+                    #ORD-{{ o.id }}
+                  </strong>
+                </td>
+
+
+                <!-- Date -->
+                <td>
+                  {{ o.created_at }}
+                </td>
+
+
+                <!-- Address -->
+                <td style="
+                  max-width: 260px;
+                  font-size: 0.85rem;
+                  color: var(--text-muted);
+                ">
+                  {{ o.delivery_address }}
+                </td>
+
+
+                <!-- Total -->
+                <td>
+                  <strong style="
+                    color: var(--primary);
+                    font-size: 1.1rem;
+                  ">
+                    ₹{{ "%.0f"|format(o.total_amount) }}
+                  </strong>
+                </td>
+
+
+                <!-- Status -->
+                <td>
+
+                  {% if o.status == 'Delivered' %}
+
+                    <span class="badge-quality"
+                          style="position: static; background: #16a34a;">
+                      ✓ Delivered
+                    </span>
+
+                  {% elif o.status == 'Out for Delivery' %}
+
+                    <span class="badge-quality"
+                          style="position: static; background: #0284c7;">
+                      🚚 Out for Delivery
+                    </span>
+
+                  {% elif o.status == 'Preparing' %}
+
+                    <span class="badge-quality"
+                          style="position: static; background: #d97706;">
+                      🌱 Preparing
+                    </span>
+
+                  {% elif o.status == 'Confirmed' %}
+
+                    <span class="badge-quality"
+                          style="position: static; background: #2563eb;">
+                      ✓ Confirmed
+                    </span>
+
+                  {% else %}
+
+                    <span class="badge-quality"
+                          style="position: static; background: #64748b;">
+                      ⏳ Order Placed
+                    </span>
+
+                  {% endif %}
+
+                </td>
+
+
+                <!-- Tracking -->
+                <td>
+
+                  <a href="{{ url_for('order_details', order_id=o.id) }}"
+                     class="btn btn-primary btn-sm">
+
+                    View Live Tracking &rarr;
+
+                  </a>
+
+                </td>
+
+              </tr>
+
+            {% endfor %}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+
+  {% else %}
+
+    <!-- No orders -->
+
+    <d
+```

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard - FarmToHome{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 24px; padding-bottom: 64px;">
+  <!-- Customer Welcome Banner -->
+  <div class="dashboard-header">
+    <div>
+      <div class="hero-tag" style="margin-bottom: 8px;">👤 Consumer Portal</div>
+      <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-main);">Welcome, {{ current_user.name }}!</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        Delivering fresh, organic, farm-picked produce directly to 📍 {{ current_user.location }}.
+      </p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+      <a href="{{ url_for('products') }}" class="btn btn-primary">
+        <span>🥦 Shop Fresh Harvests</span>
+      </a>
+      <a href="{{ url_for('cart') }}" class="btn btn-secondary">
+        <span>🛒 View Basket ({{ cart_item_count }})</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Recent Orders & Tracking -->
+  <div class="table-card">
+    <div class="table-card-header">
+      <div>
+        <h3 style="font-size: 1.15rem; font-weight: 750;">My Recent Orders & Status</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Real-time harvest preparation and doorstep delivery progress.</p>
+      </div>
+      <a href="{{ url_for('orders') }}" class="btn btn-outline btn-sm">All Orders</a>
+    </div>
+
+    {% if orders %}
+      <div style="overflow-x: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Delivery Address</th>
+              <th>Total Amount</th>
+              <th>Current Stage</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in orders %}
+              <tr>
+                <td><strong>#ORD-{{ o.id }}</strong></td>
+                <td>{{ o.created_at }}</td>
+                <td style="max-width: 240px; font-size: 0.85rem; color: var(--text-muted);">{{ o.delivery_address }}</td>
+                <td><strong style="color: var(--primary); font-size: 1.05rem;">₹{{ "%.0f"|format(o.total_amount) }}</strong></td>
+                <td>
+                  {% if o.status == 'Delivered' %}
+                    <span class="badge-quality" style="position: static; background: #16a34a;">✓ Delivered</span>
+                  {% elif o.status == 'Out for Delivery' %}
+                    <span class="badge-quality" style="position: static; background: #0284c7;">🚚 Out for Delivery</span>
+                  {% elif o.status == 'Preparing' %}
+                    <span class="badge-quality" style="position: static; background: #d97706;">🌱 Preparing</span>
+                  {% elif o.status == 'Confirmed' %}
+                    <span class="badge-quality" style="position: static; background: #2563eb;">✓ Confirmed</span>
+                  {% else %}
+                    <span class="badge-quality" style="position: static; background: #64748b;">⏳ Order Placed</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{{ url_for('order_details', order_id=o.id) }}" class="btn btn-primary btn-sm">
+                    Track Timeline &rarr;
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 48px 20px;">
+        <div style="font-size: 2.5rem; margin-bottom: 12px;">🧺</div>
+        <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 6px;">No Orders Placed Yet</h4>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+          Explore fresh vegetables listed directly by farmers and place your first harvest order.
+        </p>
+        <a href="{{ url_for('products') }}" class="btn btn-primary">Browse Fresh Produce</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Recommended Harvests -->
+  {% if products %}
+    <div style="margin-top: 48px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px;">
+        <h3 style="font-size: 1.3rem; font-weight: 800;">Recommended Fresh Harvests For You</h3>
+        <a href="{{ url_for('products') }}" style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">View All &rarr;</a>
+      </div>
+
+      <div class="product-grid">
+        {% for p in products %}
+          <div class="product-card">
+            <div class="product-image-box" style="height: 160px;">
+              <img src="{{ p.image_url }}" alt="{{ p.name }}" class="product-image">
+              <span class="badge-quality">{{ p.quality }}</span>
+            </div>
+            <div class="product-content">
+              <h4 class="product-title">{{ p.name }}</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;">By {{ p.farmer_name }}</p>
+              <div class="product-footer">
+                <span class="price-tag">₹{{ "%.0f"|format(p.price) }} <small class="price-unit">/kg</small></span>
+                <form action="{{ url_for('add_to_cart') }}" method="POST" style="margin: 0;">
+                  <input type="hidden" name="product_id" value="{{ p.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

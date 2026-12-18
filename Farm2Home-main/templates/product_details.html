@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - FarmToHome{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 32px; padding-bottom: 64px;">
+  <div style="margin-bottom: 20px;">
+    <a href="{{ url_for('products') }}" style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">&larr; Back to Fresh Produce Marketplace</a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-md); margin-bottom: 48px;">
+    <!-- Large Product Image -->
+    <div>
+      <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; background: #f1f5f9; height: 380px; box-shadow: var(--shadow-sm);">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+        <span class="badge-quality" style="top: 16px; left: 16px; font-size: 0.85rem; padding: 6px 14px;">
+          {{ product.quality }}
+        </span>
+      </div>
+
+      <!-- Farmer Contact Card -->
+      <div style="margin-top: 24px; padding: 20px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md);">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: #ffffff; border: 2px solid #86efac; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">
+            🧑‍🌾
+          </div>
+          <div>
+            <h4 style="font-weight: 750; font-size: 1.05rem;">Cultivated by {{ product.farmer_name }}</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">📍 {{ product.farmer_address or product.location }}</p>
+            <p style="font-size: 0.82rem; color: var(--primary); font-weight: 600; margin-top: 2px;">Direct Farmer Phone: {{ product.farmer_phone }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Purchasing Info -->
+    <div>
+      <div class="badge-category" style="position: static; display: inline-block; margin-bottom: 10px; background: #e2e8f0; color: #334155; font-size: 0.82rem;">
+        {{ product.category }}
+      </div>
+
+      <h1 style="font-size: 2.4rem; font-weight: 800; color: var(--text-main); margin-bottom: 12px; letter-spacing: -0.02em;">
+        {{ product.name }}
+      </h1>
+
+      <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 20px;">
+        <span style="font-size: 2.2rem; font-weight: 800; color: var(--primary);">₹{{ "%.0f"|format(product.price) }}</span>
+        <span style="color: var(--text-muted); font-size: 1.1rem; font-weight: 500;">per kg</span>
+        <span style="font-size: 0.82rem; background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: var(--radius-full); font-weight: 700; margin-left: 8px;">
+          0% Middleman Margin
+        </span>
+      </div>
+
+      <!-- Description -->
+      <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Produce Information & Freshness Guarantee:</h4>
+        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+          {{ product.description or "Naturally cultivated using sustainable farming practices, hand-sorted at harvest, and packed directly for urban delivery without wax coatings or chemical ripening." }}
+        </p>
+      </div>
+
+      <!-- Harvest details grid -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;">
+        <div style="background: #f8fafc; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;">Available Stock</div>
+          <div style="font-weight: 700; font-size: 1.1rem; color: #166534;">{{ product.quantity }} kg</div>
+        </div>
+
+        <div style="background: #f8fafc; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;">Quality Grading</div>
+          <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);">{{ product.quality }}</div>
+        </div>
+      </div>
+
+      <!-- Add to Cart Form with Quantity Selector -->
+      <form action="{{ url_for('add_to_cart') }}" method="POST">
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+
+        <div style="margin-bottom: 24px;">
+          <label class="form-label" style="margin-bottom: 8px;">Select Quantity (kg):</label>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="qty-control" style="border: 2px solid var(--border-color); border-radius: var(--radius-md);">
+              <button type="button" class="qty-btn" onclick="adjustDetailQty(-1)" style="padding: 8px 16px; font-size: 1.1rem;">-</button>
+              <input type="number" id="detail-qty" name="quantity" value="1" min="1" max="{{ product.quantity|int }}" style="width: 60px; text-align: center; border: none; font-weight: 700; font-size: 1.1rem;" readonly>
+              <button type="button" class="qty-btn" onclick="adjustDetailQty(1)" style="padding: 8px 16px; font-size: 1.1rem;">+</button>
+            </div>
+            <span style="font-size: 0.88rem; color: var(--text-muted);">Max order: {{ product.quantity }} kg</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 14px;">
+          <button type="submit" class="btn btn-primary btn-lg" style="flex: 1;">
+            🛒 Add to Shopping Basket
+          </button>
+          <a href="{{ url_for('cart') }}" class="btn btn-secondary btn-lg">
+            View Basket &rarr;
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Related Produce -->
+  {% if related_products %}
+    <div style="margin-top: 48px;">
+      <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px;">Other Fresh {{ product.category }}</h3>
+      <div class="product-grid">
+        {% for rp in related_products %}
+          <div class="product-card">
+            <div class="product-image-box" style="height: 160px;">
+              <img src="{{ rp.image_url }}" alt="{{ rp.name }}" class="product-image">
+              <span class="badge-quality">{{ rp.quality }}</span>
+            </div>
+            <div class="product-content">
+              <h4 class="product-title" style="font-size: 1.05rem;">{{ rp.name }}</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">By {{ rp.farmer_name }}</p>
+              <div class="product-footer">
+                <span class="price-tag">₹{{ "%.0f"|format(rp.price) }} <small class="price-unit">/kg</small></span>
+                <a href="{{ url_for('product_details', product_id=rp.id) }}" class="btn btn-outline btn-sm">View</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function adjustDetailQty(delta) {
+  const input = document.getElementById('detail-qty');
+  if (input) {
+    let val = parseInt(input.value) || 1;
+    let max = parseInt(input.getAttribute('max')) || 100;
+    val += delta;
+    if (val < 1) val = 1;
+    if (val > max) val = max;
+    input.value = val;
+  }
+}
+</script>
+{% endblock %}
